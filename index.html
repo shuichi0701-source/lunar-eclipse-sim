@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>皆既月食シミュレーター — 2026年3月3日</title>
+    <meta name="description" content="2026年3月3日の皆既月食をプラネタリウム風にシミュレーションする教育用Webアプリケーション">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;600;700&family=Orbitron:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <h1>🌑 皆既月食シミュレーター</h1>
+            <p class="subtitle">2026年3月3日 — 日本全国で観測可能</p>
+        </header>
+
+        <div id="main-layout">
+            <div id="canvas-container">
+                <canvas id="eclipse-canvas"></canvas>
+                <div id="phase-overlay">
+                    <span id="current-phase-label">—</span>
+                </div>
+                <div id="time-overlay">
+                    <span id="sim-time-display">00:00:00 JST</span>
+                </div>
+            </div>
+
+            <aside id="info-panel">
+                <h2>月食の経過</h2>
+                <ul id="phase-timeline">
+                    <li data-phase="penumbral-start"><span class="time">17:44</span><span class="label">半影食の始まり</span>
+                    </li>
+                    <li data-phase="partial-start"><span class="time">18:50</span><span class="label">部分食の始まり</span>
+                    </li>
+                    <li data-phase="total-start"><span class="time">20:04</span><span class="label">皆既食の始まり</span></li>
+                    <li data-phase="maximum"><span class="time">20:34</span><span class="label">食の最大</span></li>
+                    <li data-phase="total-end"><span class="time">21:03</span><span class="label">皆既食の終わり</span></li>
+                    <li data-phase="partial-end"><span class="time">22:17</span><span class="label">部分食の終わり</span></li>
+                    <li data-phase="penumbral-end"><span class="time">23:23</span><span class="label">半影食の終わり</span>
+                    </li>
+                </ul>
+
+                <div id="explanation">
+                    <h3>なぜ赤く見えるの？</h3>
+                    <p>皆既月食中の月が赤銅色に見えるのは、太陽光のうち波長の長い赤い光が地球の大気で屈折し、月面を照らすためです。</p>
+                </div>
+            </aside>
+        </div>
+
+        <div id="controls">
+            <div class="control-group">
+                <label for="date-input">日付</label>
+                <input type="date" id="date-input" value="2026-03-03">
+            </div>
+            <div class="control-group">
+                <label for="time-input">時刻</label>
+                <input type="time" id="time-input" value="17:44" step="1">
+            </div>
+            <div class="control-group control-buttons">
+                <button id="btn-reset" title="リセット">⏮</button>
+                <button id="btn-play" title="再生/一時停止">▶</button>
+                <button id="btn-step" title="1分進める">⏭</button>
+            </div>
+            <div class="control-group">
+                <label for="speed-slider">速度: <span id="speed-label">×60</span></label>
+                <input type="range" id="speed-slider" min="0" max="4" value="2" step="1">
+            </div>
+            <div class="control-group">
+                <label>視点</label>
+                <div class="view-toggle">
+                    <button id="btn-view-orbit" class="active" title="軌道ビュー">軌道</button>
+                    <button id="btn-view-sky" title="地上ビュー">地上</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="stars_data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

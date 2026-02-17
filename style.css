@@ -1,0 +1,340 @@
+/* === Base Reset & Theme === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --bg-deep: #050510;
+    --bg-panel: #0c0c20;
+    --bg-control: #12122a;
+    --text-primary: #e8e8f0;
+    --text-secondary: #8888aa;
+    --accent-blue: #4466cc;
+    --accent-glow: #6688ee;
+    --accent-red: #cc4422;
+    --moon-yellow: #ffe8a0;
+    --phase-active: #ff6644;
+    --border: #222244;
+    --radius: 8px;
+}
+
+html, body {
+    height: 100%;
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 14px;
+    overflow: hidden;
+}
+
+/* === App Layout === */
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    max-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 12px 16px 8px;
+    background: linear-gradient(180deg, #0a0a1e 0%, var(--bg-deep) 100%);
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    font-family: 'Orbitron', 'Noto Sans JP', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, var(--accent-glow), var(--moon-yellow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+header .subtitle {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+/* === Main Layout === */
+#main-layout {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+}
+
+#canvas-container {
+    flex: 1;
+    position: relative;
+    background: radial-gradient(ellipse at center, #0a0a22 0%, #020208 100%);
+    overflow: hidden;
+}
+
+#eclipse-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* === Overlays on Canvas === */
+#phase-overlay {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(10, 10, 30, 0.85);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 8px 16px;
+    backdrop-filter: blur(8px);
+}
+
+#current-phase-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-glow);
+    letter-spacing: 1px;
+}
+
+#time-overlay {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(10, 10, 30, 0.85);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 8px 16px;
+    backdrop-filter: blur(8px);
+}
+
+#sim-time-display {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--moon-yellow);
+}
+
+/* === Info Panel === */
+#info-panel {
+    width: 240px;
+    background: var(--bg-panel);
+    border-left: 1px solid var(--border);
+    padding: 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#info-panel h2 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+}
+
+#phase-timeline {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+#phase-timeline li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    transition: background 0.3s, transform 0.2s;
+    font-size: 0.82rem;
+    cursor: pointer;
+}
+
+#phase-timeline li:hover {
+    background: rgba(68, 102, 204, 0.15);
+}
+
+#phase-timeline li.active {
+    background: rgba(255, 102, 68, 0.15);
+    border-left: 3px solid var(--phase-active);
+    transform: translateX(2px);
+}
+
+#phase-timeline li .time {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-glow);
+    min-width: 40px;
+}
+
+#phase-timeline li .label {
+    color: var(--text-primary);
+}
+
+#phase-timeline li.active .label {
+    color: var(--phase-active);
+    font-weight: 600;
+}
+
+#explanation {
+    background: rgba(68, 102, 204, 0.08);
+    border: 1px solid rgba(68, 102, 204, 0.2);
+    border-radius: var(--radius);
+    padding: 12px;
+}
+
+#explanation h3 {
+    font-size: 0.82rem;
+    color: var(--accent-glow);
+    margin-bottom: 6px;
+}
+
+#explanation p {
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+/* === Controls === */
+#controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px 20px;
+    background: var(--bg-control);
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+}
+
+.control-group label {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.control-buttons {
+    flex-direction: row;
+    gap: 6px;
+    align-self: flex-end;
+}
+
+/* Inputs */
+input[type="date"],
+input[type="time"] {
+    background: var(--bg-deep);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text-primary);
+    padding: 6px 10px;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.8rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input[type="date"]:focus,
+input[type="time"]:focus {
+    border-color: var(--accent-blue);
+}
+
+/* Buttons */
+button {
+    background: var(--bg-deep);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text-primary);
+    padding: 8px 14px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+}
+
+button:hover {
+    border-color: var(--accent-blue);
+    background: rgba(68, 102, 204, 0.15);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+#btn-play {
+    font-size: 1.2rem;
+    padding: 8px 18px;
+    background: linear-gradient(135deg, rgba(68, 102, 204, 0.3), rgba(68, 102, 204, 0.1));
+    border-color: var(--accent-blue);
+}
+
+#btn-play.playing {
+    background: linear-gradient(135deg, rgba(255, 102, 68, 0.3), rgba(255, 102, 68, 0.1));
+    border-color: var(--phase-active);
+}
+
+/* Speed Slider */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 120px;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent-glow);
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(102, 136, 238, 0.5);
+}
+
+/* View Toggle */
+.view-toggle {
+    display: flex;
+    gap: 2px;
+    background: var(--bg-deep);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.view-toggle button {
+    border: none;
+    border-radius: 0;
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.view-toggle button.active {
+    background: var(--accent-blue);
+    color: white;
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+    #info-panel { display: none; }
+    #controls { gap: 10px; padding: 8px 10px; }
+    header h1 { font-size: 1rem; }
+}
